@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About — MoneyWise</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --green-dark: #1e3a5f;
+      --green-mid: #2563eb;
+      --green-light: #3b82f6;
+      --green-pale: #dbeafe;
+      --gold: #6366f1;
+      --gold-light: #e0e7ff;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --slate-50: #f8fafc;
+      --white: #ffffff;
+      --radius: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      color: var(--slate-700);
+      line-height: 1.6;
+      background: var(--white);
+    }
+
+    /* ── Navigation ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--slate-200);
+      z-index: 100;
+      padding: 0 24px;
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-size: 1.4rem; font-weight: 800; color: var(--green-dark);
+      text-decoration: none; display: flex; align-items: center; gap: 8px;
+    }
+    .logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--slate-700); font-size: 0.95rem;
+      font-weight: 500; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--green-mid); }
+    .nav-links a.active { color: var(--green-mid); font-weight: 700; }
+    .nav-cta {
+      background: var(--green-mid); color: var(--white); border: none;
+      padding: 10px 22px; border-radius: 50px; font-weight: 600;
+      font-size: 0.9rem; cursor: pointer; text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { background: var(--green-dark); transform: translateY(-1px); }
+
+    .hamburger {
+      display: none; background: none; border: none; cursor: pointer;
+      flex-direction: column; gap: 5px; padding: 4px;
+    }
+    .hamburger span {
+      width: 24px; height: 2.5px; background: var(--slate-700);
+      border-radius: 2px; transition: 0.3s;
+    }
+
+    /* ── Hero ── */
+    .about-hero {
+      padding: 140px 24px 80px;
+      background: linear-gradient(160deg, var(--green-pale) 0%, var(--white) 50%, var(--gold-light) 100%);
+      text-align: center;
+    }
+    .about-hero .section-tag {
+      display: inline-block; background: var(--green-pale);
+      color: var(--green-dark); padding: 4px 14px; border-radius: 50px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px;
+      text-transform: uppercase; margin-bottom: 14px;
+    }
+    .about-hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 800; color: var(--slate-900);
+      line-height: 1.15; max-width: 700px; margin: 0 auto 20px;
+    }
+    .about-hero h1 .highlight {
+      background: linear-gradient(135deg, var(--green-mid), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .about-hero p {
+      font-size: 1.15rem; color: var(--slate-500);
+      max-width: 600px; margin: 0 auto;
+    }
+
+    /* ── Sections ── */
+    section { padding: 80px 24px; }
+    .section-inner { max-width: 900px; margin: 0 auto; }
+    .section-tag {
+      display: inline-block; background: var(--green-pale);
+      color: var(--green-dark); padding: 4px 14px; border-radius: 50px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px;
+      text-transform: uppercase; margin-bottom: 14px;
+    }
+
+    /* ── Mission Section ── */
+    #mission { background: var(--slate-50); }
+    .mission-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+      align-items: center;
+    }
+    .mission-text h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800; color: var(--slate-900); margin-bottom: 16px;
+    }
+    .mission-text p {
+      font-size: 0.95rem; color: var(--slate-500); margin-bottom: 14px;
+      line-height: 1.75;
+    }
+    .mission-visual {
+      background: linear-gradient(135deg, var(--green-mid), var(--gold));
+      border-radius: var(--radius); padding: 48px 36px;
+      color: var(--white); text-align: center;
+    }
+    .mission-visual .big-stat {
+      font-size: 4rem; font-weight: 800; line-height: 1;
+      margin-bottom: 8px;
+    }
+    .mission-visual .stat-desc {
+      font-size: 1.05rem; opacity: 0.9; margin-bottom: 28px;
+    }
+    .mission-visual .sub-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+    }
+    .mission-visual .sub-stat {
+      background: rgba(255,255,255,0.15); border-radius: 12px;
+      padding: 16px 12px;
+    }
+    .mission-visual .sub-stat strong {
+      display: block; font-size: 1.4rem; margin-bottom: 2px;
+    }
+    .mission-visual .sub-stat span { font-size: 0.8rem; opacity: 0.85; }
+
+    /* ── Mandate / Pillars ── */
+    #mandate { background: var(--white); }
+    .mandate-header {
+      text-align: center; max-width: 640px; margin: 0 auto 48px;
+    }
+    .mandate-header h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800; color: var(--slate-900); margin-bottom: 12px;
+    }
+    .mandate-header p { color: var(--slate-500); font-size: 1.05rem; }
+    .pillars-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px; max-width: 900px; margin: 0 auto;
+    }
+    .pillar-card {
+      background: var(--slate-50); border-radius: var(--radius);
+      padding: 32px 28px; border: 1px solid var(--slate-200);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .pillar-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.06);
+    }
+    .pillar-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: var(--green-pale); display: flex;
+      align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 16px;
+    }
+    .pillar-card h3 {
+      font-size: 1.1rem; font-weight: 700; color: var(--slate-900);
+      margin-bottom: 8px;
+    }
+    .pillar-card p {
+      font-size: 0.9rem; color: var(--slate-500); line-height: 1.7;
+    }
+
+    /* ── Story / Origin ── */
+    #story { background: var(--slate-50); }
+    .story-content {
+      max-width: 740px; margin: 0 auto;
+    }
+    .story-content h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800; color: var(--slate-900); margin-bottom: 20px;
+      text-align: center;
+    }
+    .story-content p {
+      font-size: 0.98rem; color: var(--slate-500); margin-bottom: 18px;
+      line-height: 1.8;
+    }
+    .story-quote {
+      background: var(--white); border-left: 4px solid var(--green-mid);
+      padding: 24px 28px; border-radius: 0 var(--radius) var(--radius) 0;
+      margin: 28px 0; font-style: italic; color: var(--slate-700);
+      font-size: 1.05rem; line-height: 1.7;
+    }
+    .story-quote cite {
+      display: block; margin-top: 12px; font-style: normal;
+      font-size: 0.85rem; font-weight: 600; color: var(--green-dark);
+    }
+
+    /* ── Values ── */
+    #values { background: #0f1d35; color: var(--white); }
+    .values-header {
+      text-align: center; max-width: 640px; margin: 0 auto 48px;
+    }
+    .values-header .section-tag {
+      background: rgba(255,255,255,0.12); color: var(--green-pale);
+    }
+    .values-header h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800; color: var(--white); margin-bottom: 12px;
+    }
+    .values-header p { color: rgba(255,255,255,0.65); font-size: 1.05rem; }
+    .values-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px; max-width: 900px; margin: 0 auto;
+    }
+    .value-card {
+      background: rgba(255,255,255,0.06); border-radius: var(--radius);
+      padding: 28px 24px; border: 1px solid rgba(255,255,255,0.08);
+      text-align: center;
+    }
+    .value-icon {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-mid), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin: 0 auto 16px;
+    }
+    .value-card h3 {
+      font-size: 1.05rem; font-weight: 700; margin-bottom: 8px;
+    }
+    .value-card p {
+      font-size: 0.88rem; color: rgba(255,255,255,0.6); line-height: 1.65;
+    }
+
+    /* ── Team ── */
+    #team { background: var(--white); }
+    .team-header {
+      text-align: center; max-width: 640px; margin: 0 auto 48px;
+    }
+    .team-header h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800; color: var(--slate-900); margin-bottom: 12px;
+    }
+    .team-header p { color: var(--slate-500); font-size: 1.05rem; }
+    .team-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 28px; max-width: 900px; margin: 0 auto;
+    }
+    .team-card { text-align: center; }
+    .team-avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-pale), var(--gold-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; font-weight: 800; color: var(--green-dark);
+      margin: 0 auto 14px;
+    }
+    .team-card h3 {
+      font-size: 1.05rem; font-weight: 700; color: var(--slate-900);
+      margin-bottom: 4px;
+    }
+    .team-role {
+      font-size: 0.85rem; color: var(--green-mid); font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .team-card p {
+      font-size: 0.85rem; color: var(--slate-500); line-height: 1.6;
+      max-width: 240px; margin: 0 auto;
+    }
+
+    /* ── Partners ── */
+    #partners { background: var(--slate-50); }
+    .partners-header {
+      text-align: center; max-width: 640px; margin: 0 auto 40px;
+    }
+    .partners-header h2 {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800; color: var(--slate-900); margin-bottom: 12px;
+    }
+    .partners-header p { color: var(--slate-500); font-size: 1.05rem; }
+    .partners-logos {
+      display: flex; justify-content: center; align-items: center;
+      gap: 40px; flex-wrap: wrap; max-width: 800px; margin: 0 auto;
+    }
+    .partner-logo {
+      background: var(--white); border: 1px solid var(--slate-200);
+      border-radius: 12px; padding: 20px 28px;
+      font-size: 1rem; font-weight: 700; color: var(--slate-500);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .partner-logo:hover {
+      border-color: var(--green-light);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+    }
+
+    /* ── CTA ── */
+    .about-cta {
+      background: linear-gradient(160deg, var(--gold-light) 0%, var(--white) 40%, var(--green-pale) 100%);
+      text-align: center;
+    }
+    .about-cta h2 {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 800; color: var(--slate-900); margin-bottom: 14px;
+    }
+    .about-cta p {
+      font-size: 1.05rem; color: var(--slate-500);
+      max-width: 500px; margin: 0 auto 28px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--green-mid); color: var(--white); border: none;
+      padding: 14px 32px; border-radius: 50px; font-size: 1rem;
+      font-weight: 700; cursor: pointer; text-decoration: none;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 14px rgba(37,99,235,0.3);
+    }
+    .btn-primary:hover {
+      background: var(--green-dark); transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37,99,235,0.4);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--slate-900); color: rgba(255,255,255,0.6);
+      padding: 48px 24px 32px; text-align: center;
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-logo {
+      font-size: 1.3rem; font-weight: 800; color: var(--white);
+      margin-bottom: 8px;
+    }
+    .footer-logo span { color: var(--gold); }
+    footer p { font-size: 0.85rem; margin-bottom: 20px; }
+    .footer-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+    .footer-links a {
+      color: rgba(255,255,255,0.5); text-decoration: none;
+      font-size: 0.85rem; transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--green-light); }
+    .footer-copy {
+      margin-top: 32px; padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.8rem;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-cta-desktop { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 64px; left: 0; right: 0;
+        background: var(--white); padding: 24px;
+        border-bottom: 1px solid var(--slate-200);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      }
+      .about-hero { padding: 120px 20px 60px; }
+      section { padding: 60px 20px; }
+      .mission-grid { grid-template-columns: 1fr; gap: 32px; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .values-grid { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Animations ── */
+    .fade-in {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="logo">Money<span>Wise</span></a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="index.html#topics">Topics</a></li>
+        <li><a href="index.html#quiz">Quiz</a></li>
+        <li><a href="index.html#community">Community</a></li>
+      </ul>
+      <a href="index.html#community" class="nav-cta nav-cta-desktop">Join the Community</a>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="about-hero">
+    <div class="section-tag">About MoneyWise</div>
+    <h1>Empowering the Next Generation to Be <span class="highlight">Financially Fearless</span></h1>
+    <p>We believe every student deserves the knowledge to make smart money decisions &mdash; before they learn the hard way.</p>
+  </section>
+
+  <!-- Mission -->
+  <section id="mission">
+    <div class="section-inner">
+      <div class="mission-grid fade-in">
+        <div class="mission-text">
+          <div class="section-tag">Our Mission</div>
+          <h2>Closing the Financial Literacy Gap</h2>
+          <p>Only 21 states in the U.S. require high school students to take a personal finance course. That leaves millions of young people entering adulthood without basic money management skills.</p>
+          <p>MoneyWise was created to fill that gap. We provide free, accessible, and engaging financial education designed specifically for high school students &mdash; meeting them where they are with relatable content, interactive tools, and a supportive peer community.</p>
+          <p>Our mandate is simple: <strong>no student should graduate without understanding how money works.</strong></p>
+        </div>
+        <div class="mission-visual">
+          <div class="big-stat">79%</div>
+          <div class="stat-desc">of teens say they want to learn more about managing money</div>
+          <div class="sub-stats">
+            <div class="sub-stat">
+              <strong>$30K+</strong>
+              <span>Avg. student debt at graduation</span>
+            </div>
+            <div class="sub-stat">
+              <strong>57%</strong>
+              <span>of adults are financially anxious</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Corporate Mandate / Pillars -->
+  <section id="mandate">
+    <div class="mandate-header fade-in">
+      <div class="section-tag">Corporate Mandate</div>
+      <h2>What Drives Us Every Day</h2>
+      <p>Our work is guided by four strategic pillars that ensure we deliver meaningful, lasting impact for students and communities.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card fade-in">
+        <div class="pillar-icon">&#127891;</div>
+        <h3>Universal Access</h3>
+        <p>Financial education should never be behind a paywall. All MoneyWise content is free and always will be, ensuring every student &mdash; regardless of background &mdash; can learn.</p>
+      </div>
+      <div class="pillar-card fade-in">
+        <div class="pillar-icon">&#128202;</div>
+        <h3>Evidence-Based Curriculum</h3>
+        <p>Our lessons are built on research from leading economists and financial educators. We measure outcomes and continuously improve based on student feedback and performance data.</p>
+      </div>
+      <div class="pillar-card fade-in">
+        <div class="pillar-icon">&#129309;</div>
+        <h3>Community-First Approach</h3>
+        <p>Learning is better together. We foster peer-to-peer collaboration through discussion groups, challenges, and mentorship so students can grow alongside each other.</p>
+      </div>
+      <div class="pillar-card fade-in">
+        <div class="pillar-icon">&#127793;</div>
+        <h3>Long-Term Impact</h3>
+        <p>We don't just teach facts &mdash; we build habits. Our goal is to create lasting behavioral change that compounds over a lifetime, just like the interest we teach about.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story -->
+  <section id="story">
+    <div class="story-content fade-in">
+      <div class="section-tag" style="display:block; text-align:center;">Our Story</div>
+      <h2>How MoneyWise Began</h2>
+      <p>MoneyWise started in 2024 when a group of high school teachers noticed a troubling pattern: their brightest students were graduating with top grades but couldn't explain what a credit score was, how to file taxes, or why saving $50 a month at 18 could matter more than saving $200 a month at 35.</p>
+      <p>The gap wasn't intelligence &mdash; it was access. Financial literacy simply wasn't part of the standard curriculum. And the consequences were real: students were taking on debt they didn't understand, missing opportunities to build wealth early, and entering adulthood financially unprepared.</p>
+      <div class="story-quote">
+        "We realized that the students who needed this knowledge the most were the least likely to get it at home. School had to be the equalizer."
+        <cite>&mdash; MoneyWise Founding Team</cite>
+      </div>
+      <p>What began as an after-school workshop at a single high school has grown into a nationwide initiative reaching hundreds of students across dozens of schools. Today, MoneyWise combines self-paced digital lessons, live workshops, and an active student community to make financial literacy engaging, accessible, and actionable.</p>
+    </div>
+  </section>
+
+  <!-- Core Values -->
+  <section id="values">
+    <div class="values-header fade-in">
+      <div class="section-tag">Core Values</div>
+      <h2>The Principles Behind Our Work</h2>
+      <p>Everything we build is rooted in these guiding beliefs.</p>
+    </div>
+    <div class="values-grid">
+      <div class="value-card fade-in">
+        <div class="value-icon">&#128161;</div>
+        <h3>Clarity Over Complexity</h3>
+        <p>Finance doesn't have to be confusing. We break down every concept into language students actually understand.</p>
+      </div>
+      <div class="value-card fade-in">
+        <div class="value-icon">&#9878;&#65039;</div>
+        <h3>Equity &amp; Inclusion</h3>
+        <p>Every student, regardless of zip code or family income, deserves the same quality of financial education.</p>
+      </div>
+      <div class="value-card fade-in">
+        <div class="value-icon">&#128640;</div>
+        <h3>Action Over Theory</h3>
+        <p>We emphasize practical skills and real-world application. Students leave with habits, not just knowledge.</p>
+      </div>
+      <div class="value-card fade-in">
+        <div class="value-icon">&#128588;</div>
+        <h3>Transparency</h3>
+        <p>We teach honest finance &mdash; no gimmicks, no get-rich-quick promises. Just sound principles that stand the test of time.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section id="team">
+    <div class="team-header fade-in">
+      <div class="section-tag">Our Team</div>
+      <h2>The People Behind MoneyWise</h2>
+      <p>Educators, finance professionals, and student advocates working together.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card fade-in">
+        <div class="team-avatar">DR</div>
+        <h3>David Rivera</h3>
+        <div class="team-role">Executive Director</div>
+        <p>Former high school economics teacher with 15 years of experience in curriculum design.</p>
+      </div>
+      <div class="team-card fade-in">
+        <div class="team-avatar">AP</div>
+        <h3>Aisha Patel</h3>
+        <div class="team-role">Head of Curriculum</div>
+        <p>Certified Financial Planner who transitioned to education to make finance accessible to teens.</p>
+      </div>
+      <div class="team-card fade-in">
+        <div class="team-avatar">MJ</div>
+        <h3>Marcus Johnson</h3>
+        <div class="team-role">Community Lead</div>
+        <p>Former MoneyWise student turned team member. Passionate about peer-to-peer financial mentorship.</p>
+      </div>
+      <div class="team-card fade-in">
+        <div class="team-avatar">LC</div>
+        <h3>Lisa Chen</h3>
+        <div class="team-role">Partnerships Director</div>
+        <p>Builds relationships with schools, nonprofits, and corporate sponsors to expand our reach.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partners -->
+  <section id="partners">
+    <div class="partners-header fade-in">
+      <div class="section-tag">Our Partners</div>
+      <h2>Supported By Organizations That Care</h2>
+      <p>We collaborate with schools, nonprofits, and financial institutions committed to student success.</p>
+    </div>
+    <div class="partners-logos fade-in">
+      <div class="partner-logo">National Endowment for Financial Education</div>
+      <div class="partner-logo">Jump$tart Coalition</div>
+      <div class="partner-logo">Council for Economic Education</div>
+      <div class="partner-logo">Next Gen Personal Finance</div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="about-cta">
+    <div class="fade-in">
+      <div class="section-tag">Get Started</div>
+      <h2>Ready to Take Control of Your Financial Future?</h2>
+      <p>Join hundreds of students already learning, sharing, and growing with MoneyWise.</p>
+      <a href="index.html#community" class="btn-primary">Join the Community</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">Money<span>Wise</span></div>
+      <p>Financial literacy for the next generation.</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="index.html#topics">Topics</a>
+        <a href="index.html#quiz">Quiz</a>
+        <a href="index.html#community">Community</a>
+      </div>
+      <div class="footer-copy">&copy; 2026 MoneyWise. Built for students, by educators.</div>
+    </div>
+  </footer>
+
+  <script>
+    // ── Mobile Nav Toggle ──
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // ── Scroll Fade-In ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
